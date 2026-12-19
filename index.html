@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>Days Without Healer Buff</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; background:
+        radial-gradient(ellipse at 50% 38%, rgba(116, 73, 190, .17), transparent 48%),
+        #101114; color: #f4f0fa;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { width: min(100%, 760px); text-align: center; }
+    .eyebrow {
+      color: #a98bdc; font-size: .76rem; font-weight: 750;
+      letter-spacing: .24em; text-transform: uppercase; margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 auto 34px; max-width: 700px; font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1.06; letter-spacing: -.045em; font-weight: 850;
+    }
+    .counter-wrap {
+      display: inline-flex; align-items: baseline; justify-content: center;
+      gap: clamp(12px, 3vw, 22px); padding: 26px clamp(24px, 7vw, 62px);
+      border: 1px solid rgba(183, 151, 235, .25); border-radius: 24px;
+      background: linear-gradient(145deg, rgba(35, 30, 45, .96), rgba(22, 22, 27, .96));
+      box-shadow: 0 22px 80px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.05);
+    }
+    #days {
+      font-variant-numeric: tabular-nums; font-size: clamp(4.5rem, 17vw, 9rem);
+      font-weight: 900; line-height: 1; letter-spacing: -.07em; color: #c8a7ff;
+    }
+    .unit { font-size: clamp(1rem, 3vw, 1.5rem); font-weight: 700; color: #c9c1d5; }
+    .status { min-height: 24px; margin-top: 25px; color: #aaa3b4; font-size: .95rem; }
+    .footer { margin-top: 62px; color: #686472; font-size: .75rem; letter-spacing: .08em; }
+    @media (max-width: 420px) {
+      .counter-wrap { gap: 10px; padding: 22px 18px; }
+      #days { font-size: 4.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">The healer struggle is real</div>
+    <h1>Days Without Healer Buff</h1>
+    <section class="counter-wrap" aria-label="Days without healer buff">
+      <span id="days">-</span>
+      <span class="unit" id="unit">days</span>
+    </section>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="footer">A NEW DAY, THE SAME HEALER PROBLEMS.</div>
+  </main>
+  <script>
+    // Starts counting at 00:01 on February 1, 2027, using the visitor's local time.
+    const start = new Date(2027, 1, 1, 0, 1, 0, 0);
+
+    function updateCounter() {
+      const now = new Date();
+      const elapsed = now.getTime() - start.getTime();
+      const days = Math.floor(elapsed / 86400000);
+      const daysElement = document.getElementById("days");
+      const unitElement = document.getElementById("unit");
+      const statusElement = document.getElementById("status");
+
+      daysElement.textContent = days > 0 ? days.toLocaleString("en-US") : days.toString();
+      unitElement.textContent = Math.abs(days) === 1 ? "day" : "days";
+
+      if (elapsed < 0) {
+        const remaining = Math.ceil(Math.abs(elapsed) / 86400000);
+        statusElement.textContent = `The counter starts February 1, 2027 at 12:01 AM — ${remaining} day${remaining === 1 ? "" : "s"} to go.`;
+      } else {
+        statusElement.textContent = "Counting since February 1, 2027 at 12:01 AM.";
+      }
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
